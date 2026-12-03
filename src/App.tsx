@@ -169,7 +169,9 @@ export default function App() {
             </div>
           </div>
 
-          <div className="shrink-0 bg-background px-4 pt-2 pb-4 sm:px-6">
+          <div className="relative shrink-0 bg-background px-4 pt-2 pb-4 sm:px-6">
+            {/* Content fades out above the composer instead of stopping at a hard edge. */}
+            <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-full h-16 bg-linear-to-t from-background to-transparent" />
             <div className="mx-auto max-w-2xl">
               {last && last.results.length > 1 && !busy && (
                 <div
