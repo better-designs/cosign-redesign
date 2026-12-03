@@ -1,8 +1,6 @@
 import type { SVGProps } from "react";
 
 type P = SVGProps<SVGSVGElement>;
-const base = { width: "1em", height: "1em", viewBox: "0 0 24 24", fill: "none", "aria-hidden": true } as const;
-const stroke = { stroke: "currentColor", strokeWidth: 1.6, strokeLinecap: "round", strokeLinejoin: "round" } as const;
 
 /** Cosign mark, from the icon cosign.co serves. */
 export function LogoMark(p: P) {
@@ -27,96 +25,6 @@ export function LogoMark(p: P) {
       <path d="M124.5 24C131.127 24 136.5 18.6274 136.5 12C136.5 5.37258 131.127 0 124.5 0C117.873 0 112.5 5.37258 112.5 12C112.5 18.6274 117.873 24 124.5 24Z" />
       <path d="M180.75 39.0752C187.377 39.0752 192.75 33.7026 192.75 27.0752C192.75 20.4478 187.377 15.0752 180.75 15.0752C174.123 15.0752 168.75 20.4478 168.75 27.0752C168.75 33.7026 174.123 39.0752 180.75 39.0752Z" />
       <path d="M221.925 80.25C228.552 80.25 233.925 74.8774 233.925 68.25C233.925 61.6226 228.552 56.25 221.925 56.25C215.297 56.25 209.925 61.6226 209.925 68.25C209.925 74.8774 215.297 80.25 221.925 80.25Z" />
-    </svg>
-  );
-}
-
-export function SearchIcon(p: P) {
-  return (
-    <svg {...base} {...p}>
-      <circle cx="10.5" cy="10.5" r="6.5" {...stroke} />
-      <path d="M15.2 15.2 21 21" {...stroke} />
-    </svg>
-  );
-}
-
-export function PlusIcon(p: P) {
-  return (
-    <svg {...base} {...p}>
-      <path d="M12 5v14M5 12h14" {...stroke} />
-    </svg>
-  );
-}
-
-export function PinIcon(p: P) {
-  return (
-    <svg {...base} {...p}>
-      <path d="M9 4h6l-1 6 3 3v1H7v-1l3-3-1-6ZM12 14v6" {...stroke} />
-    </svg>
-  );
-}
-
-export function ArrowUpIcon(p: P) {
-  return (
-    <svg {...base} {...p}>
-      <path d="M12 19V5M6 11l6-6 6 6" {...stroke} />
-    </svg>
-  );
-}
-
-export function BookmarkIcon({ filled, ...p }: P & { filled?: boolean }) {
-  return (
-    <svg {...base} {...p}>
-      <path d="M7 4h10v16l-5-3.5L7 20V4Z" {...stroke} fill={filled ? "currentColor" : "none"} />
-    </svg>
-  );
-}
-
-export function CheckIcon(p: P) {
-  return (
-    <svg {...base} {...p}>
-      <path d="m5 12.5 4.5 4.5L19 7.5" {...stroke} strokeWidth={2} />
-    </svg>
-  );
-}
-
-export function CloseIcon(p: P) {
-  return (
-    <svg {...base} {...p}>
-      <path d="M6 6l12 12M18 6 6 18" {...stroke} />
-    </svg>
-  );
-}
-
-export function SparkIcon(p: P) {
-  return (
-    <svg {...base} {...p}>
-      <path d="M12 3c.6 4.6 2.4 6.4 7 7-4.6.6-6.4 2.4-7 7-.6-4.6-2.4-6.4-7-7 4.6-.6 6.4-2.4 7-7Z" fill="currentColor" />
-    </svg>
-  );
-}
-
-export function MenuIcon(p: P) {
-  return (
-    <svg {...base} {...p}>
-      <path d="M4 7h16M4 12h16M4 17h16" {...stroke} />
-    </svg>
-  );
-}
-
-export function VerifiedIcon(p: P) {
-  return (
-    <svg {...base} {...p}>
-      <path d="M12 2.5l2.4 1.8 3 .1.9 2.9 2.3 1.9-1 2.8 1 2.8-2.3 1.9-.9 2.9-3 .1L12 21.5l-2.4-1.8-3-.1-.9-2.9-2.3-1.9 1-2.8-1-2.8 2.3-1.9.9-2.9 3-.1L12 2.5Z" fill="currentColor" />
-      <path d="m8.5 12 2.4 2.4 4.6-4.8" stroke="white" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
-}
-
-export function ChevronIcon(p: P) {
-  return (
-    <svg {...base} {...p}>
-      <path d="m9 6 6 6-6 6" {...stroke} />
     </svg>
   );
 }

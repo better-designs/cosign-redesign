@@ -1,9 +1,12 @@
 import { useEffect, useRef, useState } from "react";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
+import { AppSidebar } from "./components/AppSidebar";
 import { Answer } from "./components/Answer";
 import { Composer } from "./components/Composer";
 import { Header } from "./components/Header";
 import { ProfilePane } from "./components/ProfilePane";
-import { Sidebar } from "./components/Sidebar";
 import { askerContext, people, question, refinements, type Person } from "./data";
 
 interface Turn {
@@ -62,16 +65,6 @@ export default function App() {
     if (turns.length > 1) end.current?.scrollIntoView({ behavior: "smooth", block: "end" });
   }, [turns.length]);
 
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key !== "Escape") return;
-      setSelectedId(null);
-      setDrawer(false);
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, []);
-
   const ask = (text: string, tag?: string) => setTurns((t) => [...t, { id: t.length, ...turnFor(text, tag) }]);
   const open = (id: string, draft = false) => {
     setSelectedId(id);
@@ -89,38 +82,32 @@ export default function App() {
       <Header onMenu={() => setDrawer(true)} />
 
       <div className="flex min-h-0 flex-1">
-        <nav aria-label="Conversations" className="hidden w-64 shrink-0 border-r border-line lg:block">
-          <Sidebar />
-        </nav>
+        <AppSidebar className="hidden lg:flex" />
 
         <main className="flex min-w-0 flex-1 flex-col">
+          <h1 className="sr-only">Ask Cosign</h1>
           <div className="flex-1 overflow-y-auto">
-            <div className="mx-auto flex max-w-3xl flex-col gap-10 px-4 pt-8 pb-10 sm:px-6">
-              <h1 className="sr-only">Ask Cosign</h1>
+            <div className="mx-auto flex max-w-2xl flex-col gap-12 px-4 pt-10 pb-12 sm:px-6">
               {turns.map((t, i) => (
-                <section key={t.id} className="flex flex-col gap-6" aria-label={`Question ${i + 1}`}>
-                  <div className="flex gap-3">
-                    <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-full bg-ink text-xs font-medium text-white">
-                      MK
-                    </span>
-                    <div className="min-w-0">
-                      <p className="flex h-8 items-center text-sm font-medium">Marvin Kaunda</p>
-                      <p className="text-[0.9375rem] leading-relaxed">{t.ask}</p>
-                      {i === 0 && (
-                        <div className="mt-3 flex flex-wrap items-center gap-1.5">
-                          <span className="text-xs text-ink-3">From your profile</span>
-                          {askerContext.map((c) => (
-                            <span key={c.label} className="rounded-md bg-wash px-2 py-0.5 text-xs text-ink-2">
-                              {c.label}
-                            </span>
-                          ))}
-                        </div>
-                      )}
-                    </div>
+                <section key={t.id} className="flex flex-col gap-8" aria-label={`Question ${i + 1}`}>
+                  <div>
+                    <Badge variant="muted" size="lg" className="text-foreground">
+                      You
+                    </Badge>
+                    <p className="mt-3 text-base leading-relaxed">{t.ask}</p>
+                    {i === 0 && (
+                      <div className="mt-3 flex flex-wrap items-center gap-1.5">
+                        <span className="mr-1 text-xs text-muted-foreground">From your profile</span>
+                        {askerContext.map((c) => (
+                          <Badge key={c.label} variant="outline" size="lg" className="border-border font-normal text-muted-foreground">
+                            {c.label}
+                          </Badge>
+                        ))}
+                      </div>
+                    )}
                   </div>
                   <Answer
                     {...t}
-                    selectedId={selectedId}
                     saved={saved}
                     requested={requested}
                     onOpen={(id) => open(id)}
@@ -133,55 +120,46 @@ export default function App() {
             </div>
           </div>
 
-          <div className="shrink-0 border-t border-line bg-white px-4 pt-3 pb-4 sm:px-6">
-            <div className="mx-auto max-w-3xl">
-              <div className="mb-3 flex flex-wrap gap-1.5" role="group" aria-label="Narrow the results">
+          <div className="shrink-0 bg-background px-4 pt-2 pb-4 sm:px-6">
+            <div className="mx-auto max-w-2xl">
+              <div className="-mx-4 mb-3 flex gap-2 overflow-x-auto px-4 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0" role="group" aria-label="Narrow the results">
                 {refinements
                   .filter((r) => !used.has(r.label))
                   .map((r) => (
-                    <button
-                      key={r.id}
-                      type="button"
-                      onClick={() => ask(r.label, r.tag)}
-                      className="h-8 shrink-0 rounded-full border border-line-strong px-3 text-sm text-ink-2 hover:border-ink-3 hover:text-ink"
-                    >
+                    <Button key={r.id} variant="outline" size="sm" onClick={() => ask(r.label, r.tag)} className="shrink-0 rounded-full text-sm font-medium max-sm:h-11">
                       {r.label}
-                    </button>
+                    </Button>
                   ))}
               </div>
               <Composer onAsk={(text) => ask(text)} />
-              <p className="mt-2 text-center text-xs text-ink-3">
+              <p className="mt-2 text-center text-xs text-muted-foreground">
                 Redesign concept by Better Design. Not affiliated with Cosign or a16z.
               </p>
             </div>
           </div>
         </main>
-
-        {selected && (
-          <>
-            <div className="fixed inset-0 z-30 bg-ink/20 xl:hidden" onClick={() => setSelectedId(null)} aria-hidden />
-            <div className="fixed inset-y-0 right-0 z-40 w-full max-w-md border-l border-line shadow-xl xl:static xl:z-auto xl:w-[26rem] xl:max-w-none xl:shrink-0 xl:shadow-none">
-              <ProfilePane
-                key={selected.id}
-                person={selected}
-                focusDraft={focusDraft}
-                requested={requested.has(selected.id)}
-                onClose={() => setSelectedId(null)}
-                onSend={() => setRequested((s) => new Set(s).add(selected.id))}
-              />
-            </div>
-          </>
-        )}
       </div>
 
-      {drawer && (
-        <>
-          <div className="fixed inset-0 z-30 bg-ink/20 lg:hidden" onClick={() => setDrawer(false)} aria-hidden />
-          <nav aria-label="Conversations" className="fixed inset-y-0 left-0 z-40 w-72 border-r border-line bg-white shadow-xl lg:hidden">
-            <Sidebar />
-          </nav>
-        </>
-      )}
+      <Sheet open={!!selected} onOpenChange={(o) => !o && setSelectedId(null)}>
+        <SheetContent className="w-full sm:max-w-md">
+          {selected && (
+            <ProfilePane
+              key={selected.id}
+              person={selected}
+              focusDraft={focusDraft}
+              requested={requested.has(selected.id)}
+              onSend={() => setRequested((s) => new Set(s).add(selected.id))}
+            />
+          )}
+        </SheetContent>
+      </Sheet>
+
+      <Sheet open={drawer} onOpenChange={setDrawer}>
+        <SheetContent side="left" className="w-72 p-0">
+          <SheetTitle className="sr-only">Conversations</SheetTitle>
+          <AppSidebar className="w-full border-r-0" />
+        </SheetContent>
+      </Sheet>
     </div>
   );
 }

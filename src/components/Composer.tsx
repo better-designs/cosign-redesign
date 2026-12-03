@@ -1,5 +1,7 @@
 import { useState } from "react";
-import { ArrowUpIcon, PlusIcon } from "./icons";
+import { ArrowUp, Attachment } from "iconoir-react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 
 /** Follow-up box. The question narrows the people already on screen. */
 export function Composer({ onAsk }: { onAsk: (text: string) => void }) {
@@ -11,28 +13,23 @@ export function Composer({ onAsk }: { onAsk: (text: string) => void }) {
     setText("");
   };
   return (
-    <form onSubmit={submit} className="flex items-center gap-2 rounded-xl border border-line-strong bg-white p-1.5 pl-3 focus-within:border-ink-3">
-      <button type="button" aria-label="Add a file" className="inline-flex size-8 items-center justify-center rounded-md text-ink-3 hover:bg-wash">
-        <PlusIcon className="size-4" />
-      </button>
-      <label htmlFor="follow-up" className="sr-only">
-        Follow-up question
-      </label>
-      <input
-        id="follow-up"
+    <form
+      onSubmit={submit}
+      className="flex items-center gap-1 rounded-full border border-border-strong bg-background p-1.5 focus-within:border-ring focus-within:ring-1 focus-within:ring-ring"
+    >
+      <Button variant="ghost" size="icon" aria-label="Add a file" className="rounded-full max-sm:size-11">
+        <Attachment className="size-4" aria-hidden />
+      </Button>
+      <Input
+        aria-label="Ask a follow-up"
         value={text}
         onChange={(e) => setText(e.target.value)}
-        placeholder="Narrow these results"
-        className="h-8 min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-ink-3"
+        placeholder="Ask a follow-up"
+        className="max-sm:h-11 min-w-0 flex-1 border-0 bg-transparent px-1 text-base focus-visible:ring-0"
       />
-      <button
-        type="submit"
-        aria-label="Send"
-        disabled={!text.trim()}
-        className="inline-flex size-8 items-center justify-center rounded-md bg-ink text-white disabled:bg-line-strong"
-      >
-        <ArrowUpIcon className="size-4" />
-      </button>
+      <Button type="submit" size="icon" aria-label="Send" disabled={!text.trim()} className="rounded-full max-sm:size-11">
+        <ArrowUp className="size-4" aria-hidden />
+      </Button>
     </form>
   );
 }
