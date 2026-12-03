@@ -1,0 +1,25 @@
+@import "tailwindcss";
+
+/* Cosign's own tokens, read from cosign.co (Better Design project 486e85f7). */
+@theme {
+  --font-sans: Geist, "Geist Variable", system-ui, sans-serif;
+  --color-ink: oklch(0.2046 0 0); /* neutral-900, foreground */
+  --color-ink-2: oklch(0.4386 0 0); /* neutral-600, muted-strong */
+  --color-ink-3: oklch(0.5555 0 0); /* neutral-500, muted */
+  --color-line: oklch(0.9219 0 0); /* neutral-200, line */
+  --color-line-strong: oklch(0.8699 0 0); /* neutral-300 */
+  --color-wash: oklch(0.9702 0 0); /* neutral-100, surface */
+  --color-accent: oklch(0.5461 0.2152 262.88); /* blue-600 */
+  --color-accent-soft: oklch(0.9705 0.0142 254.6); /* blue-50 */
+  --color-ok: oklch(0.5081 0.1049 165.61); /* green-700, success */
+  --ease-out-soft: cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+html, body, #root { height: 100%; }
+body { @apply bg-white text-ink antialiased; font-family: var(--font-sans); }
+
+.glow { box-shadow: 0 0 0.75rem 0 oklch(0.5489 0.2153 262.75 / 0.32), 0 0 1.5rem 0 oklch(0.5448 0.2143 262.56 / 0.14); }
+
+@keyframes rise { from { opacity: 0; transform: translateY(0.375rem); } to { opacity: 1; transform: none; } }
+.rise { animation: rise 280ms var(--ease-out-soft) both; }
+@media (prefers-reduced-motion: reduce) { .rise { animation: none; } }
