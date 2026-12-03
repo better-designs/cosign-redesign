@@ -21,6 +21,6 @@ Then open http://127.0.0.1:5193.
 
 ## Built with
 
-Vite, React 19 and Tailwind v4. Colours, type, radius and the blue glow come from cosign.co's own tokens, saved as a Better Design design system.
+Vite, React 19 and Tailwind v4. Colours, type, radius and the blue glow come from cosign.co's own tokens, saved as the Better Design design system at https://better-design.com/projects/043576e4-13aa-4330-b1b9-9efd470a0a99. The screens are built from that system's Sidebar, Button, Badge, Avatar, Input, Textarea, Sheet and Separator, with Iconoir icons.
 
 This is an unofficial concept. It is not affiliated with Cosign or a16z. The three people shown are the public profiles Cosign returned for the sample question.

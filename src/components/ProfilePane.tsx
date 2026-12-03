@@ -27,7 +27,7 @@ export function ProfilePane({ person: p, focusDraft, requested, onSend }: Props)
   return (
     <div className="flex h-full flex-col gap-8 overflow-y-auto">
       <SheetHeader className="flex-row items-center gap-4 space-y-0 pr-8 text-left">
-        <PersonAvatar initials={p.initials} hue={p.hue} size="lg" />
+        <PersonAvatar initials={p.initials} hue={p.hue} photo={p.photo} size="lg" />
         <div className="min-w-0">
           <SheetTitle className="flex items-center gap-1.5 text-xl font-medium tracking-tight">
             {p.name}

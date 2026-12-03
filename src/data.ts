@@ -4,6 +4,8 @@ export interface Person {
   name: string;
   initials: string;
   hue: number;
+  /** Public profile photo in public/avatars, when one could be matched to this person. */
+  photo?: string;
   verified?: boolean;
   headline: string;
   why: string;
@@ -39,6 +41,7 @@ export const people: Person[] = [
     name: "Sean Ellis",
     initials: "SE",
     hue: 200,
+    photo: "/avatars/sean.jpg",
     headline: "Growth advisor, GoPractice partner, co-author of Hacking Growth",
     why: "Founded two companies and now advises teams on growth strategy, product-market fit and experiments.",
     signals: ["Founded 2 companies", "Advisor", "Product-market fit"],
@@ -54,6 +57,7 @@ export const people: Person[] = [
     name: "Josh Puckett",
     initials: "JP",
     hue: 280,
+    photo: "/avatars/josh.jpg",
     verified: true,
     headline: "Co-founder of Iteration, a design practice for early-stage founders",
     why: "Led design at scaled technology companies and now partners with early-stage founders, so he sees growth through a design lens.",
@@ -76,10 +80,21 @@ export const refinements = [
 
 export const pinned = ["Goals", "About me", "Discover", "My network"];
 
+/** The person asking. */
+export const me = { name: "Marvin Kaunda", initials: "MK", photo: "/avatars/marvin.jpg" };
+
+/** Earlier questions in the sidebar. The first one is open when the page loads. */
 export const recent = [
-  { id: "c1", title: "Founders a stage ahead on growth", active: true },
+  { id: "c1", title: "Founders a stage ahead on growth" },
   { id: "c2", title: "Design leads who joined at seed" },
   { id: "c3", title: "Angels in European B2B SaaS" },
+];
+
+/** Starting points on an empty question. */
+export const suggestions = [
+  "Founders who scaled a marketplace",
+  "Design leaders who advise early teams",
+  "People who wrote about product-market fit",
 ];
 
 export const askerContext = [

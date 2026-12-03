@@ -1,75 +1,104 @@
-import { useEffect, useRef, useState } from "react";
-import { Badge } from "@/components/ui/badge";
+import { useCallback, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
 import { AppSidebar } from "./components/AppSidebar";
 import { Answer } from "./components/Answer";
 import { Composer } from "./components/Composer";
+import { EmptyQuestion } from "./components/EmptyQuestion";
 import { Header } from "./components/Header";
+import { PersonAvatar } from "./components/PersonAvatar";
 import { ProfilePane } from "./components/ProfilePane";
-import { askerContext, people, question, refinements, type Person } from "./data";
+import { SavedList } from "./components/SavedList";
+import { askerContext, me, people, question, recent, refinements } from "./data";
+import { findPerson, firstTurn, narrowTurn, searchTurn, type Turn } from "./search";
+import { Badge } from "@/components/ui/badge";
 
-interface Turn {
-  id: number;
-  ask: string;
-  summary: string;
-  steps: string[];
-  results: Person[];
+interface Conversation {
+  id: string;
+  title: string;
+  turns: Turn[];
 }
 
-const firstTurn: Turn = {
-  id: 0,
-  ask: question,
-  steps: ["Read your profile", "Searched people", "Ranked 3 by founder and growth experience"],
-  summary:
-    "3 founders who scaled a product through growing pains like yours. Ranked on experience, since profiles rarely show stage.",
-  results: people,
-};
+const seed: Conversation[] = recent.map((c, i) => ({
+  id: c.id,
+  title: c.title,
+  turns: i === 0 ? [firstTurn(question)] : [searchTurn(c.title)],
+}));
 
-function turnFor(ask: string, tag?: string): Omit<Turn, "id"> {
-  if (!tag) {
-    return {
-      ask,
-      steps: ["Searched again"],
-      summary: `The live product would run a new search for “${ask}”. This concept keeps the same three people.`,
-      results: people,
-    };
-  }
-  const hits = people.filter((p) => p.tags.includes(tag));
-  return {
-    ask,
-    steps: ["Filtered these results"],
-    summary: hits.length
-      ? hits.length === 1
-        ? "One person from the list above matches."
-        : `${hits.length} people from the list above match.`
-      : "Nobody in the list above matches. Try a wider question.",
-    results: hits,
-  };
-}
+let newId = 0;
+const noop = () => {};
 
-/** Ask Cosign: conversations, the answer with ranked people, and the chosen profile. */
+/** Ask Cosign: conversations, answers that play in, the chosen profile and the saved list. */
 export default function App() {
-  const [turns, setTurns] = useState<Turn[]>([firstTurn]);
+  const [conversations, setConversations] = useState<Conversation[]>(seed);
+  const [activeId, setActiveId] = useState<string | null>(seed[0].id);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [focusDraft, setFocusDraft] = useState(false);
   const [saved, setSaved] = useState<Set<string>>(new Set());
   const [requested, setRequested] = useState<Set<string>>(new Set());
   const [drawer, setDrawer] = useState(false);
-  const end = useRef<HTMLDivElement>(null);
+  const [savedOpen, setSavedOpen] = useState(false);
+  const scroller = useRef<HTMLDivElement>(null);
 
-  const selected = people.find((p) => p.id === selectedId) ?? null;
+  const active = conversations.find((c) => c.id === activeId) ?? null;
+  const turns = active?.turns ?? [];
+  const last = turns.at(-1);
+  const busy = turns.some((t) => !t.played);
   const used = new Set(turns.map((t) => t.ask));
+  const selected = people.find((p) => p.id === selectedId) ?? null;
 
-  useEffect(() => {
-    if (turns.length > 1) end.current?.scrollIntoView({ behavior: "smooth", block: "end" });
-  }, [turns.length]);
+  const follow = useCallback(() => {
+    const el = scroller.current;
+    if (el) el.scrollTo({ top: el.scrollHeight, behavior: "smooth" });
+  }, []);
 
-  const ask = (text: string, tag?: string) => setTurns((t) => [...t, { id: t.length, ...turnFor(text, tag) }]);
+  const update = (id: string, fn: (c: Conversation) => Conversation) =>
+    setConversations((cs) => cs.map((c) => (c.id === id ? fn(c) : c)));
+
+  const markPlayed = (cid: string, tid: string) =>
+    update(cid, (c) => ({ ...c, turns: c.turns.map((t) => (t.id === tid ? { ...t, played: true } : t)) }));
+
+  /** A new conversation that starts with this question. */
+  const startConversation = (text: string) => {
+    const id = `n${++newId}`;
+    setConversations((cs) => [{ id, title: text, turns: [searchTurn(text)] }, ...cs.filter((c) => c.turns.length)]);
+    setActiveId(id);
+  };
+
+  /** A question typed in the composer or picked from the chips. */
+  const ask = (text: string, tag?: string) => {
+    if (!active || !last) return startConversation(text);
+    update(active.id, (c) => ({ ...c, turns: [...c.turns, narrowTurn(text, last.results, tag)] }));
+  };
+
+  const newQuestion = () => {
+    const id = `n${++newId}`;
+    setConversations((cs) => [{ id, title: "New question", turns: [] }, ...cs.filter((c) => c.turns.length)]);
+    setActiveId(id);
+    setDrawer(false);
+  };
+
+  // An empty conversation takes its first question in place rather than creating another one.
+  const askHere = (text: string, tag?: string) => {
+    if (active && !turns.length) {
+      update(active.id, (c) => ({ ...c, title: text, turns: [searchTurn(text)] }));
+      return;
+    }
+    ask(text, tag);
+  };
+
   const open = (id: string, draft = false) => {
+    setSavedOpen(false);
     setSelectedId(id);
     setFocusDraft(draft);
   };
+
+  const headerSearch = (text: string) => {
+    const person = findPerson(text);
+    if (person) open(person.id);
+    else startConversation(text);
+  };
+
   const toggle = (set: Set<string>, id: string) => {
     const next = new Set(set);
     if (next.has(id)) next.delete(id);
@@ -77,61 +106,93 @@ export default function App() {
     return next;
   };
 
+  const sidebarProps = {
+    conversations: conversations.filter((c) => c.turns.length || c.id === activeId),
+    activeId,
+    savedCount: saved.size,
+    onNew: newQuestion,
+    onSelect: (id: string) => {
+      setActiveId(id);
+      setDrawer(false);
+    },
+    onOpenSaved: () => {
+      setSavedOpen(true);
+      setDrawer(false);
+    },
+  };
+
   return (
     <div className="flex h-full flex-col">
-      <Header onMenu={() => setDrawer(true)} />
+      <Header onMenu={() => setDrawer(true)} onSearch={headerSearch} />
 
       <div className="flex min-h-0 flex-1">
-        <AppSidebar className="hidden lg:flex" />
+        <AppSidebar {...sidebarProps} className="hidden lg:flex" />
 
         <main className="flex min-w-0 flex-1 flex-col">
           <h1 className="sr-only">Ask Cosign</h1>
-          <div className="flex-1 overflow-y-auto">
+          <div ref={scroller} className="flex-1 overflow-y-auto">
             <div className="mx-auto flex max-w-2xl flex-col gap-12 px-4 pt-10 pb-12 sm:px-6">
-              {turns.map((t, i) => (
-                <section key={t.id} className="flex flex-col gap-8" aria-label={`Question ${i + 1}`}>
-                  <div>
-                    <Badge variant="muted" size="lg" className="text-foreground">
-                      You
-                    </Badge>
-                    <p className="mt-3 text-base leading-relaxed">{t.ask}</p>
-                    {i === 0 && (
-                      <div className="mt-3 flex flex-wrap items-center gap-1.5">
-                        <span className="mr-1 text-xs text-muted-foreground">From your profile</span>
-                        {askerContext.map((c) => (
-                          <Badge key={c.label} variant="outline" size="lg" className="border-border font-normal text-muted-foreground">
-                            {c.label}
-                          </Badge>
-                        ))}
-                      </div>
-                    )}
-                  </div>
-                  <Answer
-                    {...t}
-                    saved={saved}
-                    requested={requested}
-                    onOpen={(id) => open(id)}
-                    onIntro={(id) => open(id, true)}
-                    onSave={(id) => setSaved((s) => toggle(s, id))}
-                  />
-                </section>
-              ))}
-              <div ref={end} />
+              {!turns.length && <EmptyQuestion onAsk={askHere} />}
+              {active &&
+                turns.map((t, i) => (
+                  <section key={t.id} className="flex flex-col gap-8" aria-label={`Question ${i + 1}`}>
+                    <div className="animate-in fade-in slide-in-from-bottom-1 duration-base">
+                      <p className="flex items-center gap-2 text-sm font-medium">
+                        <PersonAvatar initials={me.initials} photo={me.photo} size="xs" />
+                        {me.name}
+                      </p>
+                      <p className="mt-3 text-base leading-relaxed">{t.ask}</p>
+                      {i === 0 && active.id === seed[0].id && (
+                        <div className="mt-3 flex flex-wrap items-center gap-1.5">
+                          <span className="mr-1 text-xs text-muted-foreground">From your profile</span>
+                          {askerContext.map((c) => (
+                            <Badge key={c.label} variant="outline" size="lg" className="border-border font-normal text-muted-foreground">
+                              {c.label}
+                            </Badge>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                    <Answer
+                      key={`${active.id}-${t.id}`}
+                      turn={t}
+                      saved={saved}
+                      requested={requested}
+                      onOpen={(id) => open(id)}
+                      onIntro={(id) => open(id, true)}
+                      onSave={(id) => setSaved((s) => toggle(s, id))}
+                      onPlayed={() => markPlayed(active.id, t.id)}
+                      onProgress={i > 0 ? follow : noop}
+                    />
+                  </section>
+                ))}
             </div>
           </div>
 
           <div className="shrink-0 bg-background px-4 pt-2 pb-4 sm:px-6">
             <div className="mx-auto max-w-2xl">
-              <div className="-mx-4 mb-3 flex gap-2 overflow-x-auto px-4 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0" role="group" aria-label="Narrow the results">
-                {refinements
-                  .filter((r) => !used.has(r.label))
-                  .map((r) => (
-                    <Button key={r.id} variant="outline" size="sm" onClick={() => ask(r.label, r.tag)} className="shrink-0 rounded-full text-sm font-medium max-sm:h-11">
-                      {r.label}
-                    </Button>
-                  ))}
-              </div>
-              <Composer onAsk={(text) => ask(text)} />
+              {last && last.results.length > 1 && !busy && (
+                <div
+                  className="-mx-4 mb-3 flex gap-2 overflow-x-auto px-4 animate-in fade-in duration-base sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0"
+                  role="group"
+                  aria-label="Narrow the results"
+                >
+                  {refinements
+                    .filter((r) => !used.has(r.label))
+                    .map((r) => (
+                      <Button
+                        key={r.id}
+                        variant="outline"
+                        size="sm"
+                        onClick={() => askHere(r.label, r.tag)}
+                        className="shrink-0 rounded-full text-sm font-medium max-sm:h-11"
+                      >
+                        {r.label}
+                      </Button>
+                    ))}
+                </div>
+              )}
+              <Composer onAsk={askHere} busy={busy} placeholder={turns.length ? "Ask a follow-up" : "Ask Cosign"} />
               <p className="mt-2 text-center text-xs text-muted-foreground">
                 Redesign concept by Better Design. Not affiliated with Cosign or a16z.
               </p>
@@ -154,10 +215,16 @@ export default function App() {
         </SheetContent>
       </Sheet>
 
+      <Sheet open={savedOpen} onOpenChange={setSavedOpen}>
+        <SheetContent className="w-full sm:max-w-md">
+          <SavedList people={people.filter((p) => saved.has(p.id))} onOpen={(id) => open(id)} />
+        </SheetContent>
+      </Sheet>
+
       <Sheet open={drawer} onOpenChange={setDrawer}>
         <SheetContent side="left" className="w-72 p-0">
           <SheetTitle className="sr-only">Conversations</SheetTitle>
-          <AppSidebar className="w-full border-r-0" />
+          <AppSidebar {...sidebarProps} className="w-full border-r-0" />
         </SheetContent>
       </Sheet>
     </div>

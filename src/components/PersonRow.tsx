@@ -8,6 +8,8 @@ import { PersonAvatar } from "./PersonAvatar";
 interface Props {
   person: Person;
   rank: number;
+  /** Rise in on first show, one row after another. */
+  animate: boolean;
   saved: boolean;
   requested: boolean;
   onOpen: () => void;
@@ -16,10 +18,10 @@ interface Props {
 }
 
 /** One match: who they are, why they fit, and the two things you can do next. */
-export function PersonRow({ person: p, rank, saved, requested, onOpen, onIntro, onSave }: Props) {
+export function PersonRow({ person: p, rank, animate, saved, requested, onOpen, onIntro, onSave }: Props) {
   return (
-    <li className="rise flex gap-4 py-6 first:pt-2" style={{ animationDelay: `${rank * 60}ms` }}>
-      <PersonAvatar initials={p.initials} hue={p.hue} />
+    <li className={`flex gap-4 py-6 first:pt-2 ${animate ? "rise" : ""}`} style={animate ? { animationDelay: `${rank * 120}ms` } : undefined}>
+      <PersonAvatar initials={p.initials} hue={p.hue} photo={p.photo} />
       <div className="min-w-0 flex-1">
         <h3 className="flex items-center gap-1.5 text-base font-medium">
           <button

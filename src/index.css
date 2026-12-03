@@ -83,6 +83,20 @@ body { @apply bg-background text-foreground antialiased; font-family: var(--font
 }
 
 :root {
+  /* Cosign's own scale, read from cosign.co into the Better Design project 043576e4 (Cosign).
+     The roles below point at it; border, input and accent stay neutral so hovers never turn dark. */
+  --cosign-neutral-50: oklch(0.9851 0 0);
+  --cosign-neutral-100: oklch(0.9702 0 0);
+  --cosign-neutral-200: oklch(0.9219 0 0);
+  --cosign-neutral-300: oklch(0.8699 0 0);
+  --cosign-neutral-500: oklch(0.5555 0 0);
+  --cosign-neutral-600: oklch(0.4386 0 0);
+  --cosign-neutral-900: oklch(0.2046 0 0);
+  --cosign-blue-50: oklch(0.9705 0.0142 254.6);
+  --cosign-blue-600: oklch(0.5461 0.2152 262.88);
+  --cosign-green-50: oklch(0.9793 0.0207 166.11);
+  --cosign-green-700: oklch(0.5081 0.1049 165.61);
+  --cosign-red-700: oklch(0.5054 0.1905 27.52);
   --background: oklch(1 0 0);
   --foreground: oklch(0.2046 0 0);
   --card: oklch(1 0 0);
@@ -93,22 +107,22 @@ body { @apply bg-background text-foreground antialiased; font-family: var(--font
   --primary-foreground: oklch(1 0 0);
   --secondary: oklch(0.9364 0.0000 0.00);
   --secondary-foreground: oklch(0.2046 0 0);
-  --muted: oklch(0.9702 0 0);
+  --muted: var(--cosign-neutral-100);
   --muted-foreground: oklch(0.5069 0.0000 0.00);
   /* Hover surface. Kit components use accent as a hover fill, so it stays neutral. */
-  --accent: oklch(0.9702 0 0);
+  --accent: var(--cosign-neutral-100);
   --accent-foreground: oklch(0.2046 0 0);
-  --brand: oklch(0.5461 0.2152 262.88);
+  --brand: var(--cosign-blue-600);
   --destructive: oklch(0.6356 0.2082 25.38);
   --destructive-foreground: oklch(1 0 0);
-  --success: oklch(0.5081 0.1049 165.61);
+  --success: var(--cosign-green-700);
   --success-foreground: oklch(1 0 0);
   --warning: oklch(0.5553 0.1455 49);
   --warning-foreground: oklch(0.2 0 0);
-  --border: oklch(0.9219 0 0);
+  --border: var(--cosign-neutral-200);
   --input: oklch(1 0 0);
-  --border-strong: oklch(0.8699 0 0);
-  --ring: oklch(0.5461 0.2152 262.88);
+  --border-strong: var(--cosign-neutral-300);
+  --ring: var(--cosign-blue-600);
   --radius: 0.5rem;
   --shadow-2xs: 0 0.0625rem 0.125rem 0 oklch(0 0 0 / 0.03);
   --shadow-xs: 0 0.0625rem 0.125rem 0 oklch(0 0 0 / 0.05);
@@ -132,9 +146,9 @@ body { @apply bg-background text-foreground antialiased; font-family: var(--font
   --default-transition-timing-function: var(--ease-out);
   --ai-label: var(--muted);
   --ai-label-foreground: var(--foreground);
-  --surface: oklch(0.9702 0 0);
-  --surface-subtle: oklch(0.9851 0 0);
-  --danger: oklch(0.5054 0.1905 27.52);
+  --surface: var(--cosign-neutral-100);
+  --surface-subtle: var(--cosign-neutral-50);
+  --danger: var(--cosign-red-700);
   --font-sans: "Geist Variable", Geist, system-ui, sans-serif;
   --shadow-glow: 0 0 0.75rem 0 oklch(0.5489 0.2153 262.75 / 0.32), 0 0 1.5rem 0 oklch(0.5448 0.2143 262.56 / 0.14);
   --shadow-popover: 0 0.0625rem 0.125rem oklch(0 0 0 / 0.06), 0 0.75rem 2rem oklch(0 0 0 / 0.1);
