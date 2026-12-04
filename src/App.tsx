@@ -1,8 +1,6 @@
 import { useCallback, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
-import { Xmark } from "iconoir-react";
-import { useMediaQuery } from "./components/useMediaQuery";
 import { AppSidebar } from "./components/AppSidebar";
 import { Answer } from "./components/Answer";
 import { Composer } from "./components/Composer";
@@ -41,7 +39,6 @@ export default function App() {
   const [drawer, setDrawer] = useState(false);
   const [savedOpen, setSavedOpen] = useState(false);
   const scroller = useRef<HTMLDivElement>(null);
-  const wide = useMediaQuery("(min-width: 80rem)");
 
   const active = conversations.find((c) => c.id === activeId) ?? null;
   const turns = active?.turns ?? [];
@@ -134,31 +131,31 @@ export default function App() {
         <main className="flex min-w-0 flex-1 flex-col">
           <h1 className="sr-only">Ask Cosign</h1>
           <div ref={scroller} className="flex-1 overflow-y-auto">
-            <div className="mx-auto flex max-w-2xl flex-col gap-14 px-4 pt-12 pb-16 sm:px-6">
+            <div className="mx-auto flex max-w-2xl flex-col gap-12 px-4 pt-10 pb-12 sm:px-6">
               {!turns.length && <EmptyQuestion onAsk={askHere} />}
               {active &&
                 turns.map((t, i) => (
                   <section key={t.id} className="flex flex-col gap-8" aria-label={`Question ${i + 1}`}>
                     <div className="animate-in fade-in slide-in-from-bottom-1 duration-base">
-                      <h2 className={i === 0 ? "text-2xl font-medium leading-snug tracking-tight" : "text-lg font-medium leading-snug"}>{t.ask}</h2>
-                      <div className="mt-3 flex flex-wrap items-center gap-1.5">
-                        <span className="mr-1 flex items-center gap-2 text-xs text-muted-foreground">
-                          <PersonAvatar initials={me.initials} photo={me.photo} size="xs" />
-                          {i === 0 && active.id === seed[0].id ? "Asked with your profile" : "You asked"}
-                        </span>
-                        {i === 0 &&
-                          active.id === seed[0].id &&
-                          askerContext.map((c) => (
-                            <Badge key={c.label} variant="outline" size="lg">
+                      <p className="flex items-center gap-2 text-sm font-medium">
+                        <PersonAvatar initials={me.initials} photo={me.photo} size="xs" />
+                        {me.name}
+                      </p>
+                      <p className="mt-3 text-base leading-relaxed">{t.ask}</p>
+                      {i === 0 && active.id === seed[0].id && (
+                        <div className="mt-3 flex flex-wrap items-center gap-1.5">
+                          <span className="mr-1 text-xs text-muted-foreground">From your profile</span>
+                          {askerContext.map((c) => (
+                            <Badge key={c.label} variant="outline" size="lg" className="border-border font-normal text-muted-foreground">
                               {c.label}
                             </Badge>
                           ))}
-                      </div>
+                        </div>
+                      )}
                     </div>
                     <Answer
                       key={`${active.id}-${t.id}`}
                       turn={t}
-                      selectedId={selectedId}
                       saved={saved}
                       requested={requested}
                       onOpen={(id) => open(id)}
@@ -204,26 +201,10 @@ export default function App() {
             </div>
           </div>
         </main>
-
-        {wide && selected && (
-          <aside aria-label={`${selected.name} profile`} className="relative w-104 shrink-0 overflow-y-auto border-l border-line px-6 py-8 animate-in fade-in slide-in-from-right-4 duration-base">
-            <Button variant="ghost" size="icon-sm" aria-label="Close profile" onClick={() => setSelectedId(null)} className="absolute top-6 right-4">
-              <Xmark className="size-4" aria-hidden />
-            </Button>
-            <ProfilePane
-              key={selected.id}
-              person={selected}
-              focusDraft={focusDraft}
-              requested={requested.has(selected.id)}
-              onSend={() => setRequested((s) => new Set(s).add(selected.id))}
-            />
-          </aside>
-        )}
       </div>
 
-      <Sheet open={!wide && !!selected} onOpenChange={(o) => !o && setSelectedId(null)}>
-        <SheetContent className="w-full sm:max-w-md" aria-describedby={undefined}>
-          {selected && <SheetTitle className="sr-only">{selected.name}</SheetTitle>}
+      <Sheet open={!!selected} onOpenChange={(o) => !o && setSelectedId(null)}>
+        <SheetContent className="w-full sm:max-w-md">
           {selected && (
             <ProfilePane
               key={selected.id}

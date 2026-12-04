@@ -35,7 +35,7 @@ export function AppSidebar({ conversations, activeId, savedCount, onNew, onSelec
   const pins = pinned.filter((p) => p.label.toLowerCase().includes(q));
 
   return (
-    <Sidebar aria-label="Conversations" className={cn("w-56 shrink-0", className)}>
+    <Sidebar aria-label="Conversations" className={cn("w-64 shrink-0", className)}>
       <SidebarHeader className="h-auto flex-col items-stretch gap-2 border-b-0 px-3 pt-5 pb-2">
         <Button className="w-full" onClick={onNew}>
           <Plus className="size-4" aria-hidden />
