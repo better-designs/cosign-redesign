@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Bookmark, Pin, Plus, Search } from "iconoir-react";
+import { Bookmark, Compass, Group, Plus, Search, TriangleFlag, User } from "iconoir-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -14,6 +14,8 @@ import {
 } from "@/components/ui/sidebar";
 import { cn } from "@/lib/utils";
 import { pinned } from "@/data";
+
+const pinIcons = { goals: TriangleFlag, me: User, discover: Compass, network: Group };
 
 interface Props {
   conversations: { id: string; title: string }[];
@@ -30,7 +32,7 @@ export function AppSidebar({ conversations, activeId, savedCount, onNew, onSelec
   const [filter, setFilter] = useState("");
   const q = filter.trim().toLowerCase();
   const recent = conversations.filter((c) => c.title.toLowerCase().includes(q));
-  const pins = pinned.filter((p) => p.toLowerCase().includes(q));
+  const pins = pinned.filter((p) => p.label.toLowerCase().includes(q));
 
   return (
     <Sidebar aria-label="Conversations" className={cn("w-64 shrink-0", className)}>
@@ -61,11 +63,14 @@ export function AppSidebar({ conversations, activeId, savedCount, onNew, onSelec
           >
             Saved people
           </SidebarItem>
-          {pins.map((p) => (
-            <SidebarItem key={p} icon={<Pin aria-hidden />}>
-              {p}
-            </SidebarItem>
-          ))}
+          {pins.map((p) => {
+            const Icon = pinIcons[p.icon];
+            return (
+              <SidebarItem key={p.label} icon={<Icon aria-hidden />}>
+                {p.label}
+              </SidebarItem>
+            );
+          })}
         </SidebarGroup>
         <SidebarGroup className="px-3">
           <SidebarGroupLabel>Recent</SidebarGroupLabel>

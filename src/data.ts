@@ -78,7 +78,13 @@ export const refinements = [
   { id: "advisors", label: "Open to advising", tag: "advisor" },
 ] as const;
 
-export const pinned = ["Goals", "About me", "Discover", "My network"];
+/** Pinned pages in the sidebar. `icon` names the Iconoir glyph each one uses. */
+export const pinned = [
+  { label: "Goals", icon: "goals" },
+  { label: "About me", icon: "me" },
+  { label: "Discover", icon: "discover" },
+  { label: "My network", icon: "network" },
+] as const;
 
 /** The person asking. */
 export const me = { name: "Marvin Kaunda", initials: "MK", photo: "/avatars/marvin.jpg" };
