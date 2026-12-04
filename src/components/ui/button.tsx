@@ -6,11 +6,7 @@ import { cn } from "@/lib/utils"
 // Cosign Button: pill controls (--control-radius 999px), weight 500, glow call to action.
 // Every size reaches 44px on phones.
 // Light theme: #f5f5f5 bg, #4a4c52 text, black primary buttons
-// Key trait: NO box-shadows on buttons — clean minimal border-only styling
-// Primary: black fill (site uses oklab(0 0 0/0.8) ~ near-black), white text, fontWeight 600
-// Secondary: light gray bg, dark text, 1px border, no shadow
-// Radius: 12px throughout
-// Transitions smooth (200ms)
+// Filled pills carry a lit sheen, a crisp rim and a soft drop; surface pills a paler sheen.
 
 const buttonVariants = cva(
   [
@@ -24,22 +20,18 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        // Primary: black fill — no shadow (luxeui's clean signature)
         default:
-          "bg-primary text-primary-foreground " +
-          "hover:bg-primary/80 active:bg-primary/70",
+          "bg-primary text-primary-foreground [background-image:var(--button-sheen)] [box-shadow:var(--shadow-button)] " +
+          "hover:bg-primary/90 hover:[box-shadow:var(--shadow-button-hover)]",
 
-        // Secondary: light gray, 1px border, no shadow
         secondary:
-          "bg-secondary text-secondary-foreground " +
+          "border border-border bg-secondary text-secondary-foreground [background-image:var(--surface-sheen)] [box-shadow:var(--shadow-surface-button)] " +
           "hover:bg-accent hover:border-border/60",
 
-        // Outline: border only — luxeui's minimal style
         outline:
-          "border border-border-strong bg-background text-foreground " +
+          "border border-border-strong bg-background text-foreground [background-image:var(--surface-sheen)] [box-shadow:var(--shadow-surface-button)] " +
           "hover:bg-accent hover:border-border/80",
 
-        // Ghost: no border, no shadow
         ghost:
           "text-muted-strong " +
           "hover:bg-accent hover:text-foreground",

@@ -198,6 +198,13 @@ body { @apply bg-background text-foreground antialiased; font-family: var(--font
 }
 
 :root {
+  /* Button material: lit sheen from the top, darker base, crisp rim. */
+  --button-sheen: linear-gradient(to bottom, oklch(1 0 0 / 0.18), oklch(1 0 0 / 0.04) 50%, oklch(0 0 0 / 0.08));
+  --surface-sheen: linear-gradient(to bottom, oklch(1 0 0 / 0.9), oklch(1 0 0 / 0) 60%, oklch(0 0 0 / 0.025));
+  --shadow-button: inset 0 0.0625rem 0 oklch(1 0 0 / 0.3), inset 0 -0.0625rem 0 oklch(0 0 0 / 0.18), 0 0 0 0.0625rem oklch(0 0 0 / 0.1), 0 0.0625rem 0.125rem oklch(0.2 0.01 250 / 0.16), 0 0.25rem 0.75rem -0.125rem oklch(0.2 0.01 250 / 0.14);
+  --shadow-button-hover: inset 0 0.0625rem 0 oklch(1 0 0 / 0.36), inset 0 -0.0625rem 0 oklch(0 0 0 / 0.18), 0 0 0 0.0625rem oklch(0 0 0 / 0.12), 0 0.0625rem 0.125rem oklch(0.2 0.01 250 / 0.16), 0 0.375rem 1rem -0.125rem oklch(0.2 0.01 250 / 0.18);
+  --shadow-surface-button: inset 0 -0.0625rem 0 oklch(0 0 0 / 0.05), 0 0.0625rem 0.125rem oklch(0.2 0.01 250 / 0.08), 0 0.125rem 0.375rem -0.125rem oklch(0.2 0.01 250 / 0.06);
+
   /* Tuned roles from the design system config (get-design-config 043576e4); the registry still serves the untuned ones. */
   /* Cosign's own scale, read from cosign.co into the Better Design project 043576e4 (Cosign).
      The roles below point at it; border, input and accent stay neutral so hovers never turn dark. */
