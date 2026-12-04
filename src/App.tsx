@@ -187,7 +187,7 @@ export default function App() {
                         variant="outline"
                         size="sm"
                         onClick={() => askHere(r.label, r.tag)}
-                        className="shrink-0 rounded-full text-sm font-medium max-sm:h-11"
+                        className="shrink-0"
                       >
                         {r.label}
                       </Button>

@@ -14,7 +14,7 @@ export function Header({ onMenu, onSearch }: { onMenu: () => void; onSearch: (te
   return (
     <header className="shrink-0 border-b border-border">
       <div className="flex h-16 items-center gap-3 px-4 lg:px-6">
-        <Button variant="ghost" size="icon" onClick={onMenu} aria-label="Open conversations" className="lg:hidden max-sm:size-11">
+        <Button variant="ghost" size="icon" onClick={onMenu} aria-label="Open conversations" className="lg:hidden">
           <Menu className="size-5" aria-hidden />
         </Button>
         <a href="#" className="flex items-center gap-2 text-foreground">
@@ -49,7 +49,6 @@ export function Header({ onMenu, onSearch }: { onMenu: () => void; onSearch: (te
               asChild
               variant="ghost"
               size="sm"
-              className="font-normal aria-[current=page]:font-medium aria-[current=page]:text-foreground"
             >
               <a href="#" aria-current={n === "Ask" ? "page" : undefined}>
                 {n}
@@ -58,7 +57,7 @@ export function Header({ onMenu, onSearch }: { onMenu: () => void; onSearch: (te
           ))}
         </nav>
 
-        <Button asChild variant="outline" size="sm" className="ml-auto shadow-glow max-sm:h-11 md:ml-3">
+        <Button asChild variant="outline" size="sm" className="ml-auto md:ml-3">
           <a href="#">Set up your profile</a>
         </Button>
         <span aria-label={me.name} role="img">

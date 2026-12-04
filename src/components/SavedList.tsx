@@ -16,10 +16,10 @@ export function SavedList({ people, onOpen }: { people: Person[]; onOpen: (id: s
           <li key={p.id} className="flex items-center gap-3 py-3">
             <PersonAvatar initials={p.initials} hue={p.hue} photo={p.photo} size="sm" />
             <div className="min-w-0 flex-1">
-              <p className="text-sm font-medium">{p.name}</p>
+              <p>{p.name}</p>
               <p className="truncate text-sm text-muted-foreground">{p.headline}</p>
             </div>
-            <Button variant="outline" size="sm" className="text-sm font-medium" onClick={() => onOpen(p.id)}>
+            <Button variant="outline" size="sm" onClick={() => onOpen(p.id)}>
               View
             </Button>
           </li>

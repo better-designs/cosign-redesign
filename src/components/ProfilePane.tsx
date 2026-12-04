@@ -38,16 +38,16 @@ export function ProfilePane({ person: p, focusDraft, requested, onSend }: Props)
       </SheetHeader>
 
       <section>
-        <h3 className="text-sm font-medium">Why they fit your question</h3>
+        <h3>Why they fit your question</h3>
         <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{p.why}</p>
       </section>
 
       <section>
-        <h3 className="text-sm font-medium">Path</h3>
+        <h3>Path</h3>
         <ol className="mt-3 flex flex-col gap-3">
           {p.path.map((step) => (
             <li key={step.company}>
-              <p className="text-sm font-medium">{step.company}</p>
+              <p>{step.company}</p>
               <p className="text-sm text-muted-foreground">{step.role}</p>
             </li>
           ))}
@@ -57,7 +57,7 @@ export function ProfilePane({ person: p, focusDraft, requested, onSend }: Props)
       <Separator />
 
       <section aria-labelledby="intro-h">
-        <h3 id="intro-h" className="text-sm font-medium">
+        <h3 id="intro-h">
           Intro request to {first}
         </h3>
         {requested ? (

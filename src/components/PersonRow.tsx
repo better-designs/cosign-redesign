@@ -46,16 +46,16 @@ export function PersonRow({ person: p, rank, animate, saved, requested, onOpen, 
         </ul>
         <div className="mt-4 flex items-center gap-2">
           {requested ? (
-            <Button variant="outline" size="sm" onClick={onOpen} className="text-sm font-medium max-sm:h-11 text-success">
+            <Button variant="outline" size="sm" onClick={onOpen}>
               <Check className="size-4" aria-hidden />
               Intro requested
             </Button>
           ) : (
-            <Button variant="outline" size="sm" onClick={onIntro} className="text-sm font-medium max-sm:h-11">
+            <Button variant="outline" size="sm" onClick={onIntro}>
               Ask for an intro
             </Button>
           )}
-          <Button variant="ghost" size="sm" onClick={onSave} aria-pressed={saved} className="text-sm font-medium max-sm:h-11 aria-pressed:text-foreground">
+          <Button variant="ghost" size="sm" onClick={onSave} aria-pressed={saved}>
             {saved ? <BookmarkSolid className="size-4" aria-hidden /> : <Bookmark className="size-4" aria-hidden />}
             {saved ? "Saved" : "Save to list"}
           </Button>

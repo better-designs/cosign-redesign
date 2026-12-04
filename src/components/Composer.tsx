@@ -17,7 +17,7 @@ export function Composer({ onAsk, busy, placeholder }: { onAsk: (text: string) =
       onSubmit={submit}
       className="flex items-center gap-1 rounded-full border border-border-strong bg-background p-1.5 focus-within:border-ring focus-within:ring-1 focus-within:ring-ring"
     >
-      <Button variant="ghost" size="icon" aria-label="Add a file" className="rounded-full max-sm:size-11">
+      <Button variant="ghost" size="icon" aria-label="Add a file">
         <Attachment className="size-4" aria-hidden />
       </Button>
       <Input
@@ -27,7 +27,7 @@ export function Composer({ onAsk, busy, placeholder }: { onAsk: (text: string) =
         placeholder={busy ? "Cosign is answering…" : placeholder}
         className="max-sm:h-11 min-w-0 flex-1 border-0 bg-transparent px-1 text-base focus-visible:ring-0"
       />
-      <Button type="submit" size="icon" aria-label="Send" disabled={!text.trim() || busy} className="rounded-full max-sm:size-11">
+      <Button type="submit" size="icon" aria-label="Send" disabled={!text.trim() || busy}>
         <ArrowUp className="size-4" aria-hidden />
       </Button>
     </form>
