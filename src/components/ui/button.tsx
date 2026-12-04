@@ -3,7 +3,8 @@ import { Slot } from "@radix-ui/react-slot"
 import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "@/lib/utils"
 
-// Luxe Button — browser-extracted from the original site (2026)
+// Cosign Button: pill controls (--control-radius 999px), weight 500, glow call to action.
+// Every size reaches 44px on phones.
 // Light theme: #f5f5f5 bg, #4a4c52 text, black primary buttons
 // Key trait: NO box-shadows on buttons — clean minimal border-only styling
 // Primary: black fill (site uses oklab(0 0 0/0.8) ~ near-black), white text, fontWeight 600
@@ -14,39 +15,44 @@ import { cn } from "@/lib/utils"
 const buttonVariants = cva(
   [
     "relative inline-flex items-center justify-center gap-2 whitespace-nowrap",
-    "text-sm font-semibold",
+    "rounded-full text-sm font-medium",
     "outline-none transition-all duration-base ease-out",
     "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
     "disabled:pointer-events-none disabled:opacity-40",
-    "active:scale-[0.98]",
+    "active:scale-[0.98] motion-reduce:active:scale-100",
   ].join(" "),
   {
     variants: {
       variant: {
         // Primary: black fill — no shadow (luxeui's clean signature)
         default:
-          "rounded-xl bg-primary text-primary-foreground " +
+          "bg-primary text-primary-foreground " +
           "hover:bg-primary/80 active:bg-primary/70",
 
         // Secondary: light gray, 1px border, no shadow
         secondary:
-          "rounded-xl bg-secondary text-secondary-foreground border border-border " +
+          "bg-secondary text-secondary-foreground " +
           "hover:bg-accent hover:border-border/60",
 
         // Outline: border only — luxeui's minimal style
         outline:
-          "rounded-xl border border-border bg-transparent text-foreground " +
+          "border border-border-strong bg-background text-foreground " +
           "hover:bg-accent hover:border-border/80",
 
         // Ghost: no border, no shadow
         ghost:
-          "rounded-xl text-muted-foreground " +
+          "text-muted-strong " +
           "hover:bg-accent hover:text-foreground",
 
         // Destructive
         destructive:
-          "rounded-xl bg-destructive text-destructive-foreground " +
+          "bg-destructive text-destructive-foreground " +
           "hover:bg-destructive/90",
+
+        // Glow: Cosign's call to action, a white pill with the soft blue glow
+        glow:
+          "border border-border-strong bg-background text-foreground shadow-glow " +
+          "hover:bg-surface-subtle",
 
         // Link
         link:
@@ -54,16 +60,16 @@ const buttonVariants = cva(
 
         // Muted
         muted:
-          "rounded-xl bg-muted text-muted-foreground " +
+          "bg-muted text-muted-foreground " +
           "hover:bg-accent hover:text-foreground",
       },
       size: {
-        sm:      "h-8 px-4 text-xs rounded-lg",
-        default: "h-[2.375rem] px-4",
-        lg:      "h-[2.75rem] px-4 text-base",
+        sm:      "h-9 px-4 max-sm:h-11",
+        default: "h-10 px-5 max-sm:h-11",
+        lg:      "h-11 px-6 text-base",
         xl:      "h-14 px-10 text-base",
-        icon:    "h-[2.375rem] w-[2.375rem] rounded-xl",
-        "icon-sm": "h-8 w-8 rounded-lg",
+        icon:    "size-10 max-sm:size-11",
+        "icon-sm": "size-9 max-sm:size-11",
       },
     },
     defaultVariants: {

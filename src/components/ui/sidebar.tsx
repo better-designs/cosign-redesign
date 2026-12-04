@@ -1,8 +1,8 @@
 import * as React from "react"
 import { cn } from "@/lib/utils"
 
-// Luxe Sidebar: left nav — background bg, white active indicator strip
-// Collapsible support; items use ghost hover with white active state
+// Cosign Sidebar: the active row takes the secondary fill, hover the lighter accent fill,
+// rows keep a gap so the two never touch, and titles wrap instead of cutting off.
 
 // --- Context ---
 
@@ -118,7 +118,7 @@ const SidebarGroupLabel = React.forwardRef<HTMLParagraphElement, React.HTMLAttri
       <p
         ref={ref}
         className={cn(
-          "px-2 pb-1 text-[0.625rem] font-semibold uppercase tracking-widest text-muted-foreground/60",
+          "px-3 pb-1 text-xs font-medium text-muted-foreground",
           "transition-opacity duration-base",
           collapsed && "sr-only",
           className
@@ -146,8 +146,9 @@ const SidebarItem = React.forwardRef<HTMLButtonElement, SidebarItemProps>(
         ref={ref}
         type="button"
         data-active={active}
+        aria-current={active ? "page" : undefined}
         className={cn(
-          "relative flex w-full items-center gap-3 rounded-lg px-3 py-2 text-sm tracking-wide",
+          "relative flex min-h-9 w-full items-center gap-3 rounded-lg px-3 py-2 text-sm",
           "transition-all duration-base outline-none",
           "focus-visible:ring-1 focus-visible:ring-ring",
           "disabled:pointer-events-none disabled:opacity-40",
@@ -159,10 +160,6 @@ const SidebarItem = React.forwardRef<HTMLButtonElement, SidebarItemProps>(
         )}
         {...props}
       >
-        {/* Active indicator strip */}
-        {active && (
-          <span className="absolute left-0 top-1/2 -translate-y-1/2 h-4 w-0.5 rounded-full bg-primary" />
-        )}
         {icon && (
           <span className="flex h-4 w-4 shrink-0 items-center justify-center">
             {icon}
@@ -170,7 +167,7 @@ const SidebarItem = React.forwardRef<HTMLButtonElement, SidebarItemProps>(
         )}
         {!collapsed && (
           <>
-            <span className="flex-1 truncate text-left">{children}</span>
+            <span className="flex-1 text-left leading-snug">{children}</span>
             {badge && <span>{badge}</span>}
           </>
         )}

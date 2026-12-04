@@ -35,6 +35,9 @@ body { @apply bg-background text-foreground antialiased; font-family: var(--font
   --color-input: var(--input);
   --color-ring: var(--ring);
   --color-brand: var(--brand);
+  --color-muted-strong: var(--muted-strong);
+  --color-accent-subtle: var(--accent-subtle);
+  --color-line: var(--line);
   --color-border-strong: var(--border-strong);
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
