@@ -1,34 +1,52 @@
-import * as React from "react"
-import { cn } from "@/lib/utils"
+import * as React from "react";
 
-// Luxe Input — browser-extracted from the original site (2026)
-// Light theme: #f5f5f5 bg, border #d9d9d9, no shadow
-// Search bar on site: rounded-full border, 34px height — for component library use 38px
-// Focus: black ring (monochromatic), no shadow
+import { cn } from "@/lib/utils";
 
-export interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> {}
+// Concept-001 Pebble Input
+// White pebble field on lavender bg, generous radius (16px), hairline ring + subtle inset highlight.
+// Focus: vivid red ring glow, mirroring Concept 1's accent dot.
+
+export interface InputProps
+  extends React.InputHTMLAttributes<HTMLInputElement> {
+  /** `bare` drops the field's own surface, for an input set inside a composite field such as a chat composer. */
+  variant?: "default" | "bare"
+}
 
 const Input = React.forwardRef<HTMLInputElement, InputProps>(
-  ({ className, type, ...props }, ref) => {
+  ({ className, type, variant = "default", ...props }, ref) => {
+    if (variant === "bare") {
+      return (
+        <input
+          type={type}
+          className={cn(
+            "flex h-11 w-full min-w-0 bg-transparent px-1 text-base text-foreground placeholder:text-muted-foreground focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50",
+            className
+          )}
+          ref={ref}
+          {...props}
+        />
+      )
+    }
     return (
       <input
         type={type}
         className={cn(
-          "flex h-[2.375rem] w-full rounded-xl border border-border bg-input px-4 py-2 text-sm",
-          "text-foreground placeholder:text-muted-foreground",
-          "transition-[border-color] duration-base ease-out",
-          "hover:border-border/60",
-          "focus-visible:outline-none focus-visible:border-ring focus-visible:ring-1 focus-visible:ring-ring",
+          "flex h-12 w-full rounded-[calc(var(--radius)*0.75)] bg-card px-4 py-3 text-sm text-foreground",
+          "shadow-[var(--shadow-input)]",
+          "placeholder:text-muted-foreground",
+          "transition-all duration-fast",
+          "hover:shadow-[var(--shadow-input-hover)]",
+          "focus-visible:outline-none focus-visible:shadow-[var(--shadow-input-focus)]",
           "file:border-0 file:bg-transparent file:text-sm file:font-medium",
-          "disabled:cursor-not-allowed disabled:opacity-40",
+          "disabled:cursor-not-allowed disabled:opacity-50",
           className
         )}
         ref={ref}
         {...props}
       />
-    )
+    );
   }
-)
-Input.displayName = "Input"
+);
+Input.displayName = "Input";
 
-export { Input }
+export { Input };

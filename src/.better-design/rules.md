@@ -143,8 +143,8 @@ After writing UI, self-review with
 `get-review-rules` and fix every critical/serious issue before presenting.
 
 
-## Icons — use Iconoir
+## Icons — use Solar
 
-This project's design system is paired with **Iconoir** icons (Iconify prefix `iconoir`, variant `default`). Use this library for EVERY icon in the app. Do NOT use `lucide-react` or mix icon sets — that breaks visual consistency with the installed components.
+This project's design system is paired with **Solar** icons (Iconify prefix `solar`, variant `bold-duotone`). Use this library for EVERY icon in the app. Do NOT use `lucide-react` or mix icon sets — that breaks visual consistency with the installed components.
 
-Add icons as SSR-clean inline React components (no runtime CDN fetch, no first-paint flash): fetch each from `https://api.iconify.design/iconoir/<name>.svg` and inline it as a component, or use the Better Design `install-icons` MCP tool when available. Avoid the runtime `<Icon icon="iconoir:name" />` pattern.
+Add icons as SSR-clean inline React components (no runtime CDN fetch, no first-paint flash): fetch each from `https://api.iconify.design/solar/<name>.svg` and inline it as a component, or use the Better Design `install-icons` MCP tool when available. Avoid the runtime `<Icon icon="solar:name" />` pattern.

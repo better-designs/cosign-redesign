@@ -59,25 +59,20 @@ export function AppSidebar({ conversations, activeId, savedCount, onNew, onSelec
           <SidebarItem
             icon={<Bookmark aria-hidden />}
             onClick={onOpenSaved}
-            badge={savedCount > 0 ? <Badge variant="muted" size="sm">{savedCount}</Badge> : undefined}
-          >
-            Saved people
-          </SidebarItem>
+            label="Saved people"
+            badge={savedCount > 0 ? <Badge variant="secondary">{savedCount}</Badge> : undefined}
+          />
           {pins.map((p) => {
             const Icon = pinIcons[p.icon];
             return (
-              <SidebarItem key={p.label} icon={<Icon aria-hidden />}>
-                {p.label}
-              </SidebarItem>
+              <SidebarItem key={p.label} icon={<Icon aria-hidden />} label={p.label} />
             );
           })}
         </SidebarGroup>
         <SidebarGroup className="px-3">
           <SidebarGroupLabel>Recent</SidebarGroupLabel>
           {recent.map((c) => (
-            <SidebarItem key={c.id} active={c.id === activeId} onClick={() => onSelect(c.id)}>
-              {c.title}
-            </SidebarItem>
+            <SidebarItem key={c.id} active={c.id === activeId} onClick={() => onSelect(c.id)} label={c.title} />
           ))}
           {recent.length === 0 && <p className="px-3 py-2 text-sm text-muted-foreground">No questions match.</p>}
         </SidebarGroup>

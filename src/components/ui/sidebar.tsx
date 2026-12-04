@@ -1,67 +1,33 @@
+"use client"
+
 import * as React from "react"
 import { cn } from "@/lib/utils"
 
-// Cosign Sidebar: the active row takes the secondary fill, hover the lighter accent fill,
-// rows keep a gap so the two never touch, and titles wrap instead of cutting off.
+// Sidebar: navigation sidebar component
+// Clean left nav with bg-background, border-r border-border
 
-// --- Context ---
-
-type SidebarContextValue = {
-  collapsed: boolean
-  setCollapsed: (v: boolean) => void
+interface SidebarProps extends React.HTMLAttributes<HTMLDivElement> {
+  collapsed?: boolean
 }
 
-const SidebarContext = React.createContext<SidebarContextValue>({
-  collapsed: false,
-  setCollapsed: () => {},
-})
-
-function useSidebar() {
-  return React.useContext(SidebarContext)
-}
-
-// --- Provider ---
-
-function SidebarProvider({
-  children,
-  defaultCollapsed = false,
-}: {
-  children: React.ReactNode
-  defaultCollapsed?: boolean
-}) {
-  const [collapsed, setCollapsed] = React.useState(defaultCollapsed)
-  return (
-    <SidebarContext.Provider value={{ collapsed, setCollapsed }}>
+const Sidebar = React.forwardRef<HTMLDivElement, SidebarProps>(
+  ({ className, collapsed, children, ...props }, ref) => (
+    <div
+      ref={ref}
+      data-collapsed={collapsed}
+      className={cn(
+        "flex h-full flex-col border-r border-border bg-background",
+        "transition-[width] duration-base",
+        collapsed ? "w-16" : "w-60",
+        className
+      )}
+      {...props}
+    >
       {children}
-    </SidebarContext.Provider>
+    </div>
   )
-}
-
-// --- Root ---
-
-const Sidebar = React.forwardRef<HTMLElement, React.HTMLAttributes<HTMLElement>>(
-  ({ className, children, ...props }, ref) => {
-    const { collapsed } = useSidebar()
-    return (
-      <aside
-        ref={ref}
-        data-collapsed={collapsed}
-        className={cn(
-          "flex h-full flex-col border-r border-border bg-background",
-          "transition-all duration-slow ease-out",
-          collapsed ? "w-16" : "w-64",
-          className
-        )}
-        {...props}
-      >
-        {children}
-      </aside>
-    )
-  }
 )
 Sidebar.displayName = "Sidebar"
-
-// --- Header ---
 
 const SidebarHeader = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
   ({ className, ...props }, ref) => (
@@ -74,157 +40,86 @@ const SidebarHeader = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTML
 )
 SidebarHeader.displayName = "SidebarHeader"
 
-// --- Content ---
-
 const SidebarContent = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
   ({ className, ...props }, ref) => (
     <div
       ref={ref}
-      className={cn("flex flex-1 flex-col overflow-y-auto overflow-x-hidden py-3", className)}
+      className={cn("flex flex-1 flex-col gap-1 overflow-y-auto p-2", className)}
       {...props}
     />
   )
 )
 SidebarContent.displayName = "SidebarContent"
 
-// --- Footer ---
-
 const SidebarFooter = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
   ({ className, ...props }, ref) => (
     <div
       ref={ref}
-      className={cn("border-t border-border p-3", className)}
+      className={cn("border-t border-border p-2", className)}
       {...props}
     />
   )
 )
 SidebarFooter.displayName = "SidebarFooter"
 
-// --- Group ---
-
-const SidebarGroup = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
-  ({ className, ...props }, ref) => (
-    <div ref={ref} className={cn("flex flex-col gap-1 px-2 py-1", className)} {...props} />
-  )
-)
-SidebarGroup.displayName = "SidebarGroup"
-
-// --- Group Label ---
-
-const SidebarGroupLabel = React.forwardRef<HTMLParagraphElement, React.HTMLAttributes<HTMLParagraphElement>>(
-  ({ className, ...props }, ref) => {
-    const { collapsed } = useSidebar()
-    return (
-      <p
-        ref={ref}
-        className={cn(
-          "px-3 pb-1 text-xs font-medium text-muted-foreground",
-          "transition-opacity duration-base",
-          collapsed && "sr-only",
-          className
-        )}
-        {...props}
-      />
-    )
-  }
-)
-SidebarGroupLabel.displayName = "SidebarGroupLabel"
-
-// --- Item ---
-
-export interface SidebarItemProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
+interface SidebarItemProps extends React.HTMLAttributes<HTMLButtonElement> {
   icon?: React.ReactNode
+  label: string
   active?: boolean
+  collapsed?: boolean
+  /** Trailing count or status, such as the number of saved people. */
   badge?: React.ReactNode
 }
 
 const SidebarItem = React.forwardRef<HTMLButtonElement, SidebarItemProps>(
-  ({ icon, active, badge, children, className, ...props }, ref) => {
-    const { collapsed } = useSidebar()
-    return (
-      <button
-        ref={ref}
-        type="button"
-        data-active={active}
-        aria-current={active ? "page" : undefined}
-        className={cn(
-          "relative flex min-h-9 w-full items-center gap-3 rounded-lg px-3 py-2 text-sm",
-          "transition-all duration-base outline-none",
-          "focus-visible:ring-1 focus-visible:ring-ring",
-          "disabled:pointer-events-none disabled:opacity-40",
-          active
-            ? "bg-secondary text-foreground font-medium"
-            : "text-muted-foreground hover:bg-accent hover:text-foreground",
-          collapsed && "justify-center px-2",
-          className
-        )}
-        {...props}
-      >
-        {icon && (
-          <span className="flex h-4 w-4 shrink-0 items-center justify-center">
-            {icon}
-          </span>
-        )}
-        {!collapsed && (
-          <>
-            <span className="flex-1 text-left leading-snug">{children}</span>
-            {badge && <span>{badge}</span>}
-          </>
-        )}
-      </button>
-    )
-  }
+  ({ className, icon, label, active, collapsed, badge, ...props }, ref) => (
+    <button
+      ref={ref}
+      type="button"
+      aria-current={active ? "page" : undefined}
+      title={label}
+      className={cn(
+        "flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-sm font-medium transition-colors",
+        active
+          ? "bg-primary/10 text-primary"
+          : "text-muted-foreground hover:bg-secondary hover:text-foreground",
+        collapsed && "justify-center px-2",
+        className
+      )}
+      {...props}
+    >
+      {icon && <span className="shrink-0 [&>svg]:h-4 [&>svg]:w-4">{icon}</span>}
+      {!collapsed && <span className="line-clamp-2 min-w-0 flex-1 text-left">{label}</span>}
+      {!collapsed && badge}
+    </button>
+  )
 )
 SidebarItem.displayName = "SidebarItem"
 
-// --- Collapse trigger ---
-
-const SidebarTrigger = React.forwardRef<HTMLButtonElement, React.ButtonHTMLAttributes<HTMLButtonElement>>(
-  ({ className, ...props }, ref) => {
-    const { collapsed, setCollapsed } = useSidebar()
-    return (
-      <button
-        ref={ref}
-        type="button"
-        onClick={() => setCollapsed(!collapsed)}
-        aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
-        className={cn(
-          "flex h-8 w-8 items-center justify-center rounded-lg text-muted-foreground",
-          "hover:bg-accent hover:text-foreground transition-colors duration-base",
-          "focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring",
-          className
-        )}
-        {...props}
-      >
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          width="15"
-          height="15"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          className={cn("transition-transform duration-slow", collapsed && "rotate-180")}
-        >
-          <path d="m15 18-6-6 6-6" />
-        </svg>
-      </button>
-    )
-  }
+const SidebarGroup = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
+  ({ className, ...props }, ref) => (
+    <div ref={ref} className={cn("flex flex-col gap-0.5", className)} {...props} />
+  )
 )
-SidebarTrigger.displayName = "SidebarTrigger"
+SidebarGroup.displayName = "SidebarGroup"
+
+const SidebarGroupLabel = React.forwardRef<HTMLParagraphElement, React.HTMLAttributes<HTMLParagraphElement>>(
+  ({ className, ...props }, ref) => (
+    <p
+      ref={ref}
+      className={cn("mb-1 px-2.5 text-xs font-medium text-muted-foreground", className)}
+      {...props}
+    />
+  )
+)
+SidebarGroupLabel.displayName = "SidebarGroupLabel"
 
 export {
-  SidebarProvider,
   Sidebar,
   SidebarHeader,
   SidebarContent,
   SidebarFooter,
+  SidebarItem,
   SidebarGroup,
   SidebarGroupLabel,
-  SidebarItem,
-  SidebarTrigger,
-  useSidebar,
 }

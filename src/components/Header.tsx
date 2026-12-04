@@ -57,7 +57,7 @@ export function Header({ onMenu, onSearch }: { onMenu: () => void; onSearch: (te
           ))}
         </nav>
 
-        <Button asChild variant="outline" size="sm" className="ml-auto md:ml-3">
+        <Button asChild variant="secondary" size="sm" className="ml-auto md:ml-3">
           <a href="#">Set up your profile</a>
         </Button>
         <span aria-label={me.name} role="img">

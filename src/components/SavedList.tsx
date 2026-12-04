@@ -19,7 +19,7 @@ export function SavedList({ people, onOpen }: { people: Person[]; onOpen: (id: s
               <p>{p.name}</p>
               <p className="truncate text-sm text-muted-foreground">{p.headline}</p>
             </div>
-            <Button variant="outline" size="sm" onClick={() => onOpen(p.id)}>
+            <Button variant="secondary" size="sm" onClick={() => onOpen(p.id)}>
               View
             </Button>
           </li>

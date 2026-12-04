@@ -195,15 +195,21 @@ body { @apply bg-background text-foreground antialiased; font-family: var(--font
   --warning: var(--warning);
   --success: var(--success);
   --muted: var(--muted);
+  --color-primary-hover: var(--primary-hover);
+  --shadow-float: var(--shadow-float);
+  --shadow-pillow-destructive-hover: var(--shadow-pillow-destructive-hover);
+  --shadow-pillow-destructive: var(--shadow-pillow-destructive);
+  --shadow-input-focus: var(--shadow-input-focus);
+  --shadow-input-hover: var(--shadow-input-hover);
+  --shadow-input: var(--shadow-input);
+  --shadow-accent-glow: var(--shadow-accent-glow);
+  --shadow-pillow-secondary-hover: var(--shadow-pillow-secondary-hover);
+  --shadow-pillow-secondary: var(--shadow-pillow-secondary);
+  --shadow-pillow-primary-hover: var(--shadow-pillow-primary-hover);
+  --shadow-pillow-primary: var(--shadow-pillow-primary);
 }
 
 :root {
-  /* Button material: lit sheen from the top, darker base, crisp rim. */
-  --button-sheen: linear-gradient(to bottom, oklch(1 0 0 / 0.18), oklch(1 0 0 / 0.04) 50%, oklch(0 0 0 / 0.08));
-  --surface-sheen: linear-gradient(to bottom, oklch(1 0 0 / 0.9), oklch(1 0 0 / 0) 60%, oklch(0 0 0 / 0.025));
-  --shadow-button: inset 0 0.0625rem 0 oklch(1 0 0 / 0.3), inset 0 -0.0625rem 0 oklch(0 0 0 / 0.18), 0 0 0 0.0625rem oklch(0 0 0 / 0.1), 0 0.0625rem 0.125rem oklch(0.2 0.01 250 / 0.16), 0 0.25rem 0.75rem -0.125rem oklch(0.2 0.01 250 / 0.14);
-  --shadow-button-hover: inset 0 0.0625rem 0 oklch(1 0 0 / 0.36), inset 0 -0.0625rem 0 oklch(0 0 0 / 0.18), 0 0 0 0.0625rem oklch(0 0 0 / 0.12), 0 0.0625rem 0.125rem oklch(0.2 0.01 250 / 0.16), 0 0.375rem 1rem -0.125rem oklch(0.2 0.01 250 / 0.18);
-  --shadow-surface-button: inset 0 -0.0625rem 0 oklch(0 0 0 / 0.05), 0 0.0625rem 0.125rem oklch(0.2 0.01 250 / 0.08), 0 0.125rem 0.375rem -0.125rem oklch(0.2 0.01 250 / 0.06);
 
   /* Tuned roles from the design system config (get-design-config 043576e4); the registry still serves the untuned ones. */
   /* Cosign's own scale, read from cosign.co into the Better Design project 043576e4 (Cosign).
@@ -231,12 +237,12 @@ body { @apply bg-background text-foreground antialiased; font-family: var(--font
   --secondary: oklch(0.9364 0.0000 0.00);
   --secondary-foreground: oklch(0.2046 0 0);
   --muted: oklch(0.9702 0 0);
-  --muted-foreground: oklch(0.5069 0 0);
+  --muted-foreground: oklch(0.5069 0.0000 0.00);
   /* Hover surface. Kit components use accent as a hover fill, so it stays neutral. */
   --accent: oklch(0.9702 0 0);
   --accent-foreground: oklch(0.2046 0 0);
   --brand: var(--cosign-blue-600);
-  --destructive: oklch(0.6356 0.2082 25.38);
+  --destructive: oklch(0.62 0.21 18);
   --destructive-foreground: oklch(1 0 0);
   --success: var(--cosign-green-700);
   --success-foreground: oklch(1 0 0);
@@ -247,24 +253,24 @@ body { @apply bg-background text-foreground antialiased; font-family: var(--font
   --border-strong: var(--cosign-neutral-300);
   --ring: oklch(0.5461 0.2152 262.88);
   --radius: 0.5rem;
-  --shadow-2xs: 0 0.0625rem 0.125rem 0 oklch(0 0 0 / 0.03);
-  --shadow-xs: 0 0.0625rem 0.125rem 0 oklch(0 0 0 / 0.05);
-  --shadow-sm: 0 0.0625rem 0.1875rem 0 oklch(0 0 0 / 0.06), 0 0.0625rem 0.125rem -0.0625rem oklch(0 0 0 / 0.04);
-  --shadow: 0 0.0625rem 0.1875rem 0 oklch(0 0 0 / 0.08), 0 0.0625rem 0.125rem -0.0625rem oklch(0 0 0 / 0.06);
-  --shadow-md: 0 0.25rem 0.375rem -0.0625rem oklch(0 0 0 / 0.08), 0 0.125rem 0.25rem -0.125rem oklch(0 0 0 / 0.06), 0 0 0 0.0625rem oklch(0 0 0 / 0.04);
-  --shadow-lg: 0 0.5rem 1rem -0.125rem oklch(0 0 0 / 0.08), 0 0 0 0.0625rem oklch(0 0 0 / 0.04);
-  --shadow-xl: 0 1rem 1.5rem -0.25rem oklch(0 0 0 / 0.1), 0 0 0 0.0625rem oklch(0 0 0 / 0.04);
+  --shadow-2xs: 0 0.0625rem 0.0625rem oklch(0 0 0 / 0.04);
+  --shadow-xs: 0 0.0625rem 0.125rem oklch(0 0 0 / 0.05);
+  --shadow-sm: inset 0 0.0625rem 0 0 oklch(1 0 0 / 0.9), 0 0.0625rem 0.125rem oklch(0 0 0 / 0.05), 0 0.125rem 0.5rem oklch(0 0 0 / 0.05);
+  --shadow: inset 0 0.0625rem 0 0 oklch(1 0 0 / 0.9), 0 0.0625rem 0.125rem oklch(0 0 0 / 0.06), 0 0.375rem 1rem oklch(0 0 0 / 0.07);
+  --shadow-md: inset 0 0.0625rem 0 0 oklch(1 0 0 / 0.9), 0 0.125rem 0.25rem oklch(0 0 0 / 0.06), 0 0.75rem 1.75rem oklch(0 0 0 / 0.1);
+  --shadow-lg: inset 0 0.0625rem 0 0 oklch(1 0 0 / 0.9), 0 0.25rem 0.75rem oklch(0 0 0 / 0.08), 0 1.5rem 3rem oklch(0 0 0 / 0.12);
+  --shadow-xl: inset 0 0.0625rem 0 0 oklch(1 0 0 / 0.9), 0 0.5rem 1.5rem oklch(0 0 0 / 0.12), 0 0 0 0.0625rem oklch(0 0 0 / 0.04);
   --chart-1: var(--primary);
-  --chart-2: oklch(from var(--primary) calc(l - 0.09) calc(c * 0.92) h);
-  --chart-3: oklch(from var(--primary) calc(l - 0.18) calc(c * 0.84) h);
-  --chart-4: oklch(from var(--primary) calc(l - 0.27) calc(c * 0.76) h);
-  --chart-5: oklch(from var(--primary) calc(l - 0.36) calc(c * 0.68) h);
-  --transition-duration-fast: 180ms;
-  --transition-duration-base: 240ms;
-  --transition-duration-slow: 300ms;
-  --ease-out: cubic-bezier(0.19, 1, 0.22, 1);
-  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
-  --ease-in: cubic-bezier(0.895, 0.03, 0.685, 0.22);
+  --chart-2: oklch(0.4546 0.0000 0.00);
+  --chart-3: oklch(0.3246 0.0000 0.00);
+  --chart-4: oklch(0.8409 0.0000 0.00);
+  --chart-5: oklch(0.4034 0.0000 0.00);
+  --transition-duration-fast: 150ms;
+  --transition-duration-base: 200ms;
+  --transition-duration-slow: 280ms;
+  --ease-out: cubic-bezier(0.165, 0.84, 0.44, 1);
+  --ease-in-out: cubic-bezier(0.645, 0.045, 0.355, 1);
+  --ease-in: cubic-bezier(0.55, 0.055, 0.675, 0.19);
   --default-transition-duration: var(--transition-duration-fast);
   --default-transition-timing-function: var(--ease-out);
   --ai-label: var(--muted);
@@ -378,6 +384,18 @@ body { @apply bg-background text-foreground antialiased; font-family: var(--font
   --switch-width: 2.625rem;
   --warning-indicator: var(--cosign-yellow-400);
   --warning-subtle: var(--cosign-amber-50);
+  --shadow-pillow-primary: inset 0 0.0938rem 0 0 oklch(1 0 0 / 0.18), inset 0 -0.125rem 0.0625rem 0 oklch(0 0 0 / 0.4), 0 0.0625rem 0.0625rem 0 oklch(0 0 0 / 0.12), 0 0.375rem 0.875rem -0.25rem oklch(0 0 0 / 0.28);
+  --shadow-pillow-primary-hover: inset 0 0.0938rem 0 0 oklch(1 0 0 / 0.22), inset 0 -0.125rem 0.0625rem 0 oklch(0 0 0 / 0.42), 0 0.125rem 0.1875rem 0 oklch(0 0 0 / 0.12), 0 0.75rem 1.625rem -0.375rem oklch(0 0 0 / 0.34);
+  --shadow-pillow-secondary: inset 0 0.0625rem 0 0 oklch(1 0 0 / 0.9), inset 0 -0.0938rem 0 0 oklch(0 0 0 / 0.05), 0 0 0 0.0625rem oklch(0 0 0 / 0.05), 0 0.0625rem 0.0625rem 0 oklch(0 0 0 / 0.05), 0 0.375rem 1rem -0.25rem oklch(0 0 0 / 0.1);
+  --shadow-pillow-secondary-hover: inset 0 0.0625rem 0 0 oklch(1 0 0 / 1), inset 0 -0.0938rem 0 0 oklch(0 0 0 / 0.07), 0 0 0 0.0625rem oklch(0 0 0 / 0.07), 0 0.125rem 0.125rem 0 oklch(0 0 0 / 0.07), 0 0.75rem 1.5rem -0.25rem oklch(0 0 0 / 0.14);
+  --shadow-accent-glow: 0 0 0 0.25rem color-mix(in oklch, var(--ring) 20%, transparent), 0 0.5rem 1.375rem -0.125rem color-mix(in oklch, var(--ring) 45%, transparent);
+  --shadow-input: inset 0 0.0625rem 0.125rem 0 oklch(0 0 0 / 0.06), inset 0 0.0625rem 0 0 oklch(1 0 0 / 0.8), 0 0 0 0.0625rem oklch(0 0 0 / 0.05);
+  --shadow-input-hover: inset 0 0.0625rem 0.125rem 0 oklch(0 0 0 / 0.07), inset 0 0.0625rem 0 0 oklch(1 0 0 / 0.85), 0 0 0 0.0625rem oklch(0 0 0 / 0.09);
+  --shadow-input-focus: inset 0 0.0625rem 0.125rem 0 oklch(0 0 0 / 0.05), 0 0 0 0.125rem var(--ring), 0 0.25rem 0.875rem -0.125rem color-mix(in oklch, var(--ring) 30%, transparent);
+  --shadow-pillow-destructive: inset 0 0.0938rem 0 0 oklch(1 0 0 / 0.3), inset 0 -0.125rem 0.0625rem 0 oklch(0 0 0 / 0.2), 0 0.0625rem 0.0625rem 0 oklch(0 0 0 / 0.08), 0 0.5rem 1.25rem -0.125rem color-mix(in oklch, var(--destructive) 45%, transparent);
+  --shadow-pillow-destructive-hover: inset 0 0.0938rem 0 0 oklch(1 0 0 / 0.32), inset 0 -0.125rem 0.0625rem 0 oklch(0 0 0 / 0.22), 0 0.125rem 0.125rem 0 oklch(0 0 0 / 0.1), 0 0.75rem 1.75rem -0.1875rem color-mix(in oklch, var(--destructive) 55%, transparent);
+  --shadow-float: 0 0.25rem 1rem 0 oklch(0 0 0 / 0.08);
+  --primary-hover: oklch(0.2646 0.0000 0.00);
 }
 
 @layer base ;

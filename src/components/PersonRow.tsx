@@ -38,7 +38,7 @@ export function PersonRow({ person: p, rank, animate, saved, requested, onOpen, 
         <ul className="mt-3 flex flex-wrap gap-1.5" aria-label="Signals">
           {p.signals.map((s) => (
             <li key={s}>
-              <Badge variant="muted" size="lg">
+              <Badge variant="secondary" size="lg">
                 {s}
               </Badge>
             </li>
@@ -46,12 +46,12 @@ export function PersonRow({ person: p, rank, animate, saved, requested, onOpen, 
         </ul>
         <div className="mt-4 flex items-center gap-2">
           {requested ? (
-            <Button variant="outline" size="sm" onClick={onOpen}>
+            <Button variant="secondary" size="sm" onClick={onOpen}>
               <Check className="size-4" aria-hidden />
               Intro requested
             </Button>
           ) : (
-            <Button variant="outline" size="sm" onClick={onIntro}>
+            <Button variant="secondary" size="sm" onClick={onIntro}>
               Ask for an intro
             </Button>
           )}

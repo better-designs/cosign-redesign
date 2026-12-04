@@ -175,7 +175,7 @@ export default function App() {
             <div className="mx-auto max-w-2xl">
               {last && last.results.length > 1 && !busy && (
                 <div
-                  className="-mx-4 mb-3 flex gap-2 overflow-x-auto px-4 animate-in fade-in duration-base sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0"
+                  className="-mx-4 mb-2 flex gap-2 overflow-x-auto px-4 pt-1 pb-2 animate-in fade-in duration-base sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0"
                   role="group"
                   aria-label="Narrow the results"
                 >
@@ -184,7 +184,7 @@ export default function App() {
                     .map((r) => (
                       <Button
                         key={r.id}
-                        variant="outline"
+                        variant="secondary"
                         size="sm"
                         onClick={() => askHere(r.label, r.tag)}
                         className="shrink-0"

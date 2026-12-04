@@ -25,7 +25,8 @@ export function Composer({ onAsk, busy, placeholder }: { onAsk: (text: string) =
         value={text}
         onChange={(e) => setText(e.target.value)}
         placeholder={busy ? "Cosign is answering…" : placeholder}
-        className="max-sm:h-11 min-w-0 flex-1 border-0 bg-transparent px-1 text-base focus-visible:ring-0"
+        variant="bare"
+        className="flex-1"
       />
       <Button type="submit" size="icon" aria-label="Send" disabled={!text.trim() || busy}>
         <ArrowUp className="size-4" aria-hidden />

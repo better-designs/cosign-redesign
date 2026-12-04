@@ -1,14 +1,13 @@
-"use client"
-
 import * as React from "react"
 import * as AvatarPrimitive from "@radix-ui/react-avatar"
+
 import { cn } from "@/lib/utils"
 
-// Luxe Avatar: circular, secondary bg fallback with warm-gray monogram text
-// Sizes driven by className — default is 10 (40px)
+// Avatar: rounded-full, sizes xs(20) sm(24) md(32) lg(40) xl(48) 2xl(56) 3xl(64)
+// Uses initials fallback with bg-secondary, image fills circle
 
 const Avatar = React.forwardRef<
-  React.ComponentRef<typeof AvatarPrimitive.Root>,
+  React.ElementRef<typeof AvatarPrimitive.Root>,
   React.ComponentPropsWithoutRef<typeof AvatarPrimitive.Root>
 >(({ className, ...props }, ref) => (
   <AvatarPrimitive.Root
@@ -23,7 +22,7 @@ const Avatar = React.forwardRef<
 Avatar.displayName = AvatarPrimitive.Root.displayName
 
 const AvatarImage = React.forwardRef<
-  React.ComponentRef<typeof AvatarPrimitive.Image>,
+  React.ElementRef<typeof AvatarPrimitive.Image>,
   React.ComponentPropsWithoutRef<typeof AvatarPrimitive.Image>
 >(({ className, ...props }, ref) => (
   <AvatarPrimitive.Image
@@ -35,14 +34,13 @@ const AvatarImage = React.forwardRef<
 AvatarImage.displayName = AvatarPrimitive.Image.displayName
 
 const AvatarFallback = React.forwardRef<
-  React.ComponentRef<typeof AvatarPrimitive.Fallback>,
+  React.ElementRef<typeof AvatarPrimitive.Fallback>,
   React.ComponentPropsWithoutRef<typeof AvatarPrimitive.Fallback>
 >(({ className, ...props }, ref) => (
   <AvatarPrimitive.Fallback
     ref={ref}
     className={cn(
-      "flex h-full w-full items-center justify-center rounded-full",
-      "bg-secondary text-foreground text-sm font-medium tracking-wide",
+      "flex h-full w-full items-center justify-center rounded-full bg-secondary text-sm font-medium text-foreground",
       className
     )}
     {...props}

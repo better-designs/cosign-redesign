@@ -1,33 +1,35 @@
 import * as React from "react"
 import { cva, type VariantProps } from "class-variance-authority"
+
 import { cn } from "@/lib/utils"
 
-// Cosign Badge: soft pills on the neutral surface; brand is the blue tint for verified or AI marks.
+// Badge — extracted from airbnb.com (2026-04)
+// "Guest favorite" badge: white text, semi-transparent dark bg, rounded-full, px-2
+// Default badges: pill shape, light bg, medium weight text
 
 const badgeVariants = cva(
-  [
-    "inline-flex items-center justify-center rounded-full",
-    "font-medium transition-colors duration-base",
-    "border border-transparent",
-  ].join(" "),
+  "inline-flex items-center justify-center rounded-full font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2",
   {
     variants: {
       variant: {
-        default:
-          "bg-surface text-muted-strong",
-        primary:
-          "bg-primary text-primary-foreground",
-        outline:
-          "bg-transparent text-muted-strong border-line",
-        muted:
-          "bg-surface-subtle text-muted-foreground border-line",
-        brand:
-          "bg-accent-subtle text-brand",
+        // Guest favorite — white on dark overlay
+        default: "bg-foreground text-background",
+        // Light subtle — category pills
+        secondary: "bg-muted text-foreground border border-border",
+        // Rausch accent
+        primary: "bg-primary text-primary-foreground",
+        destructive: "text-destructive-foreground bg-[color:oklch(0.58_0.21_18)]",
+        "destructive-light": "bg-destructive/16 text-[color:oklch(0.51_0.204_18)]",
+        success: "text-white bg-[color:oklch(0.546_0.118_163.2)]",
+        "success-light": "bg-[color:oklch(0.596_0.145_163.2/0.18)] text-[color:oklch(0.473_0.099_165.6)]",
+        warning: "text-white bg-[color:oklch(0.569_0.123_70.1)]",
+        "warning-light": "bg-[color:oklch(0.769_0.188_70.1/0.29)] text-[color:oklch(0.5_0.134_49)]",
+        outline: "border border-border text-foreground bg-transparent",
       },
       size: {
-        sm:      "h-4 px-2 text-[0.625rem]",
-        default: "h-5 px-2.5 text-xs",
-        lg:      "h-6 px-3 text-xs",
+        sm: "h-5 gap-1 px-2 text-[0.6875rem] font-semibold",
+        default: "h-6 gap-1.5 px-2.5 text-xs",
+        lg: "h-7 gap-1.5 px-3 text-sm",
       },
     },
     defaultVariants: {
@@ -38,12 +40,12 @@ const badgeVariants = cva(
 )
 
 export interface BadgeProps
-  extends React.HTMLAttributes<HTMLSpanElement>,
+  extends React.HTMLAttributes<HTMLDivElement>,
     VariantProps<typeof badgeVariants> {}
 
 function Badge({ className, variant, size, ...props }: BadgeProps) {
   return (
-    <span className={cn(badgeVariants({ variant, size, className }))} {...props} />
+    <div className={cn(badgeVariants({ variant, size }), className)} {...props} />
   )
 }
 
